@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?><sqlb_project><db path="DWP1_RESIDENCIAL.db" readonly="0" foreign_keys="0" case_sensitive_like="0" temp_store="0" wal_autocheckpoint="1000" synchronous="2"/><attached/><window><main_tabs open="structure browser pragmas query" current="3"/></window><tab_structure><column_width id="0" width="300"/><column_width id="1" width="0"/><column_width id="2" width="100"/><column_width id="3" width="2075"/><column_width id="4" width="0"/><expanded_item id="0" parent="1"/><expanded_item id="0" parent="0"/><expanded_item id="1" parent="1"/><expanded_item id="2" parent="1"/><expanded_item id="3" parent="1"/></tab_structure><tab_browse><table title="Calendario" custom_title="0" dock_id="1" table="4,10:mainCalendario"/><dock_state state="000000ff00000000fd00000001000000020000000000000000fc0100000001fb000000160064006f0063006b00420072006f00770073006500310100000000ffffffff0000011300ffffff000000000000000000000004000000040000000800000008fc00000000"/><default_encoding codec=""/><browse_table_settings/></tab_browse><tab_sql><sql name="SQL 1*">
+
+INSERT INTO Noticias (Fecha, Noticia, Imagen, Descripcion) VALUES
+
+('2025-08-01', 'Mantenimiento de áreas verdes', 'mantenimiento.jpg', 'Se realizarán trabajos de poda y limpieza general.'),
+
+('2025-08-05', 'Asamblea general', 'asamblea.jpg', 'Convocatoria a todos los vecinos para reunión en salón comunal.'),
+
+('2025-08-10', 'Instalación de cámaras', 'camaras.jpg', 'Se han instalado nuevas cámaras de seguridad en los accesos.'),
+
+('2025-08-12', 'Pago de cuotas', 'cuotas.jpg', 'Recordatorio para el pago de cuotas correspondientes al mes en curso.'),
+
+('2025-08-15', 'Fumigación residencial', 'fumigacion.jpg', 'Se llevará a cabo fumigación general para control de plagas.');
+
+
+INSERT INTO Calendario (Fecha, Titulo, Nota) VALUES
+
+('2025-08-03', 'Reunión de Comité', 'Reunión mensual del comité administrativo para tratar asuntos del mes.'),
+
+('2025-08-06', 'Charla de Seguridad', 'Charla impartida por la policía comunitaria sobre prevención de robos.'),
+
+('2025-08-09', 'Feria Vecinal', 'Evento comunitario con venta de comida, música y juegos.'),
+
+('2025-08-13', 'Taller de Jardinería', 'Capacitación sobre el cuidado y mantenimiento de plantas.'),
+
+('2025-08-20', 'Asamblea General', 'Reunión obligatoria para todos los propietarios del residencial.');
+
+INSERT INTO Inquilino (DPI, PrimerNombre, PrimerApellido, FechaNacimiento, NumeroCasa) VALUES
+
+
+
+
+
+INSERT INTO PagoDeCuotas (AnioCuotaPagada, MesCuotaPagada, Cantidad, NumeroCasa, FechaPago) VALUES
+('2025', 'AGOSTO', 25000, 2, '2025-08-10')
+('2025', 'AGOSTO', 25000, 4, '2025-08-02'),
+('2025', 'AGOSTO', 15000, 1, '2025-08-03'),
+('2025', 'AGOSTO', 50000, 3, '2025-08-04'),
+('2025', 'AGOSTO', 10000, 5, '2025-08-05');
+
+select * from Noticias;
+select * from Calendario;
+select * from Inquilino
+select * from PagoDeCuotas
+
+UPDATE PagoDeCuotas
+SET MesCuotaPagada = 'JULIO'
+WHERE IdPagos = 1 AND NumeroCasa = 2;
+
+
+CREATE TABLE PagoDeCuotas (
+    IdPagos INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+    AnioCuotaPagada TEXT NOT NULL,
+    MesCuotaPagada TEXT NOT NULL,
+    Cantidad NUMERIC NOT NULL,
+    NumeroCasa INTEGER NOT NULL,
+    FechaPago TEXT NOT NULL,
+    FOREIGN KEY(NumeroCasa) REFERENCES Inquilino(NumeroCasa)
+);
+
+//CHRISTIAN SIERRA CASE
